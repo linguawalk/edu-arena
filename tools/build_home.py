@@ -25,14 +25,14 @@ SUBJECTS = [
      [("레벨2·3 가이드", "guide.html"), ("심화 · 언어학 올림피아드", "olympiad/browse.html")]),
     ("lingua", "외국어", "hum", "영어, 한자, 일본어, 중국어",
      []),
-    ("math", "수학", "stem", "중학 핵심부터 고등 수학까지",
+    ("math-regular", "정규수학", "stem", "중학 1학년부터 고등 선택과목까지, 예제 풀이와 연습문제로 익히는 수학 풀이 노트",
+     []),
+    ("math", "수학탐구", "stem", "개념을 깊게 파고드는 레슨과 에세이, 올림피아드까지",
      [("진입 진단", "placement.html"), ("레벨2·3 가이드", "guide.html"), ("심화 · 수학 올림피아드", "olympiad/browse.html")]),
     ("sci", "과학", "stem", "물리, 화학, 생명과학, 지구과학",
      [("진입 진단", "placement.html"), ("레벨2·3 가이드", "guide.html"), ("심화 · 과학 올림피아드", "olympiad/browse.html")]),
-    ("tech", "공학", "stem", "과학 원리를 회로·기계·공정·컴퓨터에 쓰는 법",
-     [("레벨2·3 가이드", "guide.html")]),
-    ("code", "코딩", "stem", "컴퓨팅 사고부터 언어별 과정, 실습, 자격증까지",
-     [("전체 코스", "courses.html"), ("심화 · 정보 올림피아드", "olympiad/browse.html")]),
+    ("techcode", "공학코딩", "stem", "회로·기계·공정·컴퓨터 공학과 컴퓨팅 사고부터 언어별 과정, 실습, 자격증까지",
+     [("공학", "tech/browse.html"), ("코딩", "code/browse.html")]),
     ("arts", "예체능", "arts", "음악 이론과 감상, 음악사, 미술, 미술사, 스포츠와 건강",
      [("레벨2·3 가이드", "guide.html")]),
 ]
@@ -56,8 +56,11 @@ LINGUA_COURSES = [
 ]
 
 # 카드에 보이는 영어 표기 (폴더 이름은 그대로)
-TAGS = {"socio": "social studies", "biz": "biz", "lit": "literature", "math": "mathematics",
-        "sci": "science", "tech": "engineering", "code": "code", "arts": "arts & PE", "lingua": "languages"}
+TAGS = {"socio": "social studies", "biz": "biz", "lit": "literature", "math": "math inquiry", "math-regular": "regular math",
+        "sci": "science", "tech": "engineering", "code": "code", "techcode": "engineering & code", "arts": "arts & PE", "lingua": "languages"}
+
+# 카드 링크가 {폴더}/browse.html 이 아닌 과목
+HREFS = {"math-regular": "math-regular/index.html", "techcode": "techcode.html"}
 
 GROUPS = [("hum", "인문사회"), ("stem", "수학·과학"), ("arts", "예체능")]
 
@@ -65,6 +68,12 @@ e = html.escape
 
 
 def load_courses(folder):
+    if folder == "math-regular":
+        with open(os.path.join(ROOT, "math-regular", "catalog.json"), encoding="utf-8") as f:
+            return [{"title": c["name"], "description": "", "href": "math-regular/index.html", "available": True}
+                    for c in json.load(f)["courses"]]
+    if folder == "techcode":
+        return load_courses("tech") + load_courses("code")
     if folder == "code":
         return [{"title": t, "description": d, "href": f"code/{h}", "available": True} for t, d, h in CODE_COURSES]
     src = "lit" if folder == "lingua" else folder   # 외국어 코스는 lit/content에 파일이 있고 home=lingua로 표시
@@ -96,7 +105,7 @@ def build():
             n = len(load_courses(folder))
             total += n
             cards.append(
-                f'<a class="card {group}" href="{folder}/browse.html"><span class="tag">{TAGS[folder]}</span>'
+                f'<a class="card {group}" href="{HREFS.get(folder, folder + "/browse.html")}"><span class="tag">{TAGS[folder]}</span>'
                 f'<h3>{e(name)}</h3><p>{e(desc)}</p><span class="go">{n}개 코스 →</span></a>')
         blocks.append(f'<section class="group" aria-labelledby="g-{gid}"><div class="group-head">'
                       f'<h2 id="g-{gid}">{gname}</h2></div><div class="grid">{"".join(cards)}</div></section>')
@@ -119,7 +128,7 @@ TEMPLATE = """<!DOCTYPE html>
 <link rel="canonical" href="https://edu-arena.org/">
 {{SOCIAL}}
 {{SITE_LD}}
-<meta name="description" content="읽기 전에 먼저 풀어 보는 15분 레슨. 사회와 역사, 경제와 경영, 언어와 문학, 외국어, 수학, 과학, 공학, 코딩, 예체능까지 {{TOTAL}}개 코스를 한곳에서. 과목별 올림피아드 심화 과정 포함.">
+<meta name="description" content="읽기 전에 먼저 풀어 보는 15분 레슨. 사회와 역사, 경제와 경영, 언어와 문학, 외국어, 정규수학, 수학탐구, 과학, 공학코딩, 예체능까지 {{TOTAL}}개 코스를 한곳에서. 과목별 올림피아드 심화 과정 포함.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">

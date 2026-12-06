@@ -12,7 +12,7 @@ from site_parts import FOOT_CSS, FOOT_HTML, SITE_JS, SITE, ICON_HEAD, MARK, soci
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TODAY = datetime.date.today().isoformat()
-SUBJECTS = [("socio", "사회와 역사"), ("biz", "경제와 경영"), ("lit", "언어와 문학"), ("math", "수학"),
+SUBJECTS = [("socio", "사회와 역사"), ("biz", "경제와 경영"), ("lit", "언어와 문학"), ("math", "수학탐구"),
             ("sci", "과학"), ("tech", "공학"), ("arts", "예체능")]
 EXTRA = [("lingua", "외국어"), ("code", "코딩")]   # 형식이 달라 정적 레슨 페이지 없이 목록만 연결
 e = html.escape
