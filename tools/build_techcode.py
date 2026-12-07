@@ -33,6 +33,8 @@ main{padding-top:0}
 .tc-card p{margin:0;font-size:14.5px;line-height:1.65;color:var(--ink-soft)}
 .tc-card .go{margin-top:auto;padding-top:8px;font-size:14px;font-weight:700;color:var(--c)}
 .tc-hero.hum{background:linear-gradient(135deg,#2A1B0E 0%,#7A4B1E 100%)}
+.tc-hero.arts{background:linear-gradient(135deg,#0F2A25 0%,#1E6B5C 100%)}
+.tc-arts{--c:#1E6B5C;--cs:#E2F2EE}
 .tc-hum{--c:#7A4B1E;--cs:#F6ECE1}.tc-stem{--c:#1D3FA8;--cs:#E7ECFA}
 .tc-eng{--c:#1D3FA8;--cs:#E7ECFA}.tc-cod{--c:#1E6B5C;--cs:#E2F2EE}
 @media (max-width:640px){.tc-hero h1{font-size:31px}.tc-head{flex-wrap:wrap}.tc-all{margin-left:72px}}

@@ -18,13 +18,14 @@ HERO_DESC = {
     "lit": "국어, 국문학, 세계문학을 읽기 전에 먼저 풀어 보는 레슨으로 공부합니다.",
     "lingua": "영어, 한자, 일본어, 중국어를 짧은 레슨과 문제로 단계별로 익힙니다.",
     "math": "개념을 깊게 파고드는 레슨과 에세이, 올림피아드 심화까지 수학을 탐구합니다.",
+    "arts": "음악 이론과 감상, 음악사, 미술, 미술사, 스포츠와 건강을 레슨과 문제로 즐겁게 익힙니다.",
     "sci": "물리, 화학, 생명과학, 지구과학을 레슨과 문제로 원리부터 이해합니다.",
 }
-CRUMB = {"hum": "인문사회", "stem": "수학·과학"}
+CRUMB = {"hum": "인문사회", "stem": "수학·과학", "arts": "예체능"}
 
 
 def page(folder, name, group, desc, links):
-    theme = "hum" if group == "hum" else "stem"
+    theme = group if group in ("hum", "arts") else "stem"
     courses = bh.load_courses(folder)
     cards = []
     for i, c in enumerate(courses, 1):

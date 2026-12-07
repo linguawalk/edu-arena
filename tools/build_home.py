@@ -61,7 +61,7 @@ TAGS = {"socio": "social studies", "biz": "biz", "lit": "literature", "math": "m
 
 # 카드 링크가 {폴더}/browse.html 이 아닌 과목
 HREFS = {"math-regular": "math-regular/index.html", "techcode": "techcode.html",
-         **{f: f + "/" for f in ("socio", "biz", "lit", "lingua", "math", "sci")}}
+         **{f: f + "/" for f in ("socio", "biz", "lit", "lingua", "math", "sci", "arts")}}
 
 GROUPS = [("hum", "인문사회"), ("stem", "수학·과학"), ("arts", "예체능")]
 
